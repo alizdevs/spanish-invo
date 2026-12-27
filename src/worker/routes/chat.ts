@@ -27,7 +27,7 @@ import { reindexUserDocuments } from '@/services/vectors'
 const MAX_HISTORY = 30
 /** Per message, text parts only. Tool results are produced server-side. */
 const MAX_MESSAGE_CHARS = 4000
-const DEFAULT_MODEL = 'gpt-5-mini'
+const DEFAULT_MODEL = 'gpt-6-luna'
 const CONVERSATION_ID = /^[A-Za-z0-9_-]{8,64}$/
 
 interface ChatBody {
@@ -232,7 +232,7 @@ chatRoute.post('/chat', async (c) => {
 
   const openai = createOpenAI({ apiKey })
   const modelId = (env.OPENAI_MODEL as string | undefined) || DEFAULT_MODEL
-  const isReasoningModel = /^(gpt-5|o\d)/.test(modelId)
+  const isReasoningModel = /^(gpt-6-luna|o\d)/.test(modelId)
 
   const result = streamText({
     model: openai(modelId),

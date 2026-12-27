@@ -58,7 +58,7 @@ balances, business summary). Side panel or full width; language follows the app.
 - Endpoint: `POST /api/ai/chat`, served by the Hono app in `src/worker/` (server.ts forwards
   every `/api/ai/*` request there). Session cookie required; tools are scoped to the user.
 - Model: OpenAI via the AI SDK. Key is the `OPENAIAPIKEY` secret; model id is `OPENAI_MODEL`
-  in `wrangler.jsonc` (default `gpt-5-mini`).
+  in `wrangler.jsonc` (default `gpt-6-luna`).
 - Tools live in `src/worker/ai/tools.ts`; the system prompt in `src/worker/ai/instructions.ts`.
 - UI: `src/components/assistant/*` on top of AI Elements (`src/components/ai-elements/*`).
 - Chat history is saved in Postgres (`ai_conversations`, `ai_messages`) and listed under the
